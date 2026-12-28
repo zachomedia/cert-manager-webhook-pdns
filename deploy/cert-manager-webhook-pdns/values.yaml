@@ -12,6 +12,12 @@ certManager:
   namespace: cert-manager
   serviceAccountName: cert-manager
 
+# Secrets in the release namespace that the webhook may read. When empty, the
+# webhook can read every Secret in the cluster (ClusterRole).
+# Secrets referenced by an Issuer live in the Issuer namespace, so list here
+# only Secrets used by ClusterIssuers, or by Issuers in the release namespace.
+secretNames: []
+
 image:
   repository: zachomedia/cert-manager-webhook-pdns
   # tag: latest
