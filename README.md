@@ -16,6 +16,20 @@ $ make rendered-manifest.yaml
 $ kubectl apply -f _out/rendered-manifest.yaml
 ```
 
+### Limiting access to Secrets
+
+By default the chart lets the webhook read every Secret in the cluster. To limit
+it to the Secrets it needs, list them in `secretNames`:
+
+```bash
+$ helm install cert-manager-webhook-pdns cert-manager-webhook-pdns/cert-manager-webhook-pdns \
+    --set 'secretNames={pdns-api-key}'
+```
+
+The Secrets have to be in the release namespace, so this works with
+ClusterIssuers (when the cluster resource namespace is the release namespace) and
+with Issuers in the release namespace.
+
 ### Issuer/ClusterIssuer
 
 An example issuer:
